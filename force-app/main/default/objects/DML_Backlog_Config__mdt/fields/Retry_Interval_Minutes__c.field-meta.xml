@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Retry_Interval_Minutes__c</fullName>
+    <label>Retry Interval Minutes</label>
+    <type>Number</type>
+    <precision>4</precision>
+    <scale>0</scale>
+    <defaultValue>10</defaultValue>
+    <required>true</required>
+    <externalId>false</externalId>
+    <unique>false</unique>
+</CustomField>

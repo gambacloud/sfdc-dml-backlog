@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <name>Backlog Retry Distribution</name>
+    <description>DML Backlog retry count distribution by SObject type</description>
+    <reportType>CustomEntity$DML_Backlog__c</reportType>
+    <format>Summary</format>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>DML_Backlog__c.Operation__c</field>
+    </columns>
+    <columns>
+        <field>DML_Backlog__c.Status__c</field>
+    </columns>
+    <columns>
+        <field>DML_Backlog__c.Error_Type__c</field>
+    </columns>
+    <columns>
+        <field>CREATED_DATE</field>
+    </columns>
+    <groupingsDown>
+        <dateGranularity>DAY</dateGranularity>
+        <field>DML_Backlog__c.SObject_Type__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>DAY</dateGranularity>
+        <field>DML_Backlog__c.Retry_Count__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <timeFrameFilter>
+        <dateColumn>CREATED_DATE</dateColumn>
+        <interval>INTERVAL_LAST30</interval>
+    </timeFrameFilter>
+</Report>
