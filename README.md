@@ -41,8 +41,15 @@ DmlBacklogService.execute(recordsToDelete, 'DELETE');
 DmlBacklogService.BacklogResult result = DmlBacklogService.execute(records, 'UPDATE');
 System.debug(result.successCount);  // succeeded immediately
 System.debug(result.backlogCount);  // queued for retry
-System.debug(result.failCount);     // non-retryable failures
+System.debug(result.failCount);     // non-retryable failures (VR, required field, etc.)
+
+// Inspect non-retryable failures
+for (DmlBacklogService.FailedRecord f : result.failures) {
+    System.debug(f.record.Id + ' -> ' + f.errorCode + ': ' + f.errorMessage);
+}
 ```
+
+Non-retryable errors (validation rules, required fields, duplicate rules, etc.) are **not** sent to the backlog - they are returned in `result.failures` so the caller can handle them.
 
 ### Manual Enqueue
 

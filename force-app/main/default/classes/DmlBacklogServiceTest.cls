@@ -73,6 +73,10 @@ private class DmlBacklogServiceTest {
         System.assertEquals(1, res.failCount);
         System.assertEquals(0, res.backlogCount);
         System.assertEquals(0, [SELECT COUNT() FROM DML_Backlog__c]);
+        System.assertEquals(1, res.failures.size());
+        System.assertNotEquals(null, res.failures[0].errorCode);
+        System.assertNotEquals(null, res.failures[0].errorMessage);
+        System.assertEquals(acc.Id, res.failures[0].record.Id);
     }
 
     @IsTest

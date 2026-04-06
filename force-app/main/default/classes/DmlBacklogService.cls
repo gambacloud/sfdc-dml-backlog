@@ -14,10 +14,22 @@ public without sharing class DmlBacklogService {
         public String sObjectType;
     }
 
+    public class FailedRecord {
+        public SObject record;
+        public String errorCode;
+        public String errorMessage;
+        public FailedRecord(SObject record, String errorCode, String errorMessage) {
+            this.record = record;
+            this.errorCode = errorCode;
+            this.errorMessage = errorMessage;
+        }
+    }
+
     public class BacklogResult {
         @InvocableVariable public Integer successCount = 0;
         @InvocableVariable public Integer backlogCount = 0;
         @InvocableVariable public Integer failCount = 0;
+        public List<FailedRecord> failures = new List<FailedRecord>();
     }
 
     @InvocableMethod(label='Execute DML with Backlog' description='Performs DML. Transient failures are automatically queued for retry.')
@@ -116,6 +128,7 @@ public without sharing class DmlBacklogService {
             result.backlogCount++;
         } else {
             result.failCount++;
+            result.failures.add(new FailedRecord(record, String.valueOf(err.getStatusCode()), err.getMessage()));
         }
     }
 
