@@ -122,6 +122,44 @@ Edit via Setup > Custom Metadata Types > DML Backlog Config > Default.
 | Error_Message__c | Long Text | Full error message |
 | Error_Message_Short__c | Text(255) | Truncated error (queryable) |
 
+## Running User & Audit Trail
+
+The batch runs in the context of whoever scheduled it - **not** the user who caused the original error. This affects record ownership, audit trail, sharing, and field-level security.
+
+### Recommended Setup
+
+Create a dedicated integration user (e.g., `DML Backlog Processor`) with:
+- **Permission Set**: `DML_Backlog_Admin`
+- **Profile**: System Administrator or a dedicated integration profile
+- **CRUD/FLS**: Full access to all objects that may appear in the backlog
+
+Schedule the batch under this user:
+
+```apex
+// Run as DML Backlog Processor
+DmlBacklogBatch.scheduleJob();
+```
+
+### Audit Trail Signature
+
+When a record fails and gets retried, the audit trail will show **two different users**:
+
+```
+1. User A performs DML
+   → ROW_LOCK on Account "Acme"
+   → DML_Backlog__c record created (CreatedBy = User A)
+
+2. DML Backlog Processor (batch) retries the DML
+   → Account "Acme" inserted/updated successfully
+   → DML_Backlog__c status set to DONE
+   → Account LastModifiedBy = DML Backlog Processor (not User A)
+```
+
+This means:
+- `DML_Backlog__c.CreatedBy` = the user who triggered the original DML
+- Target record `CreatedBy` / `LastModifiedBy` = the integration user running the batch
+- If audit accuracy per-user matters, consider adding a `Source_User__c` field to `DML_Backlog__c` for traceability
+
 ## Dashboard
 
 Included out of the box under **DML Backlog Dashboards**:
